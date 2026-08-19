@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Categories - Bookstore</title>
+    <meta charset="UTF-8">
+</head>
+<body>
+
+<h1>📚 Book Categories</h1>
+
+<a href="/">← Back to Home</a>
+
+<hr>
+
+<div th:if="${#lists.isEmpty(categories)}">
+    <p>No categories found.</p>
+</div>
+
+<table border="1" cellpadding="10"
+       th:if="${!#lists.isEmpty(categories)}">
+
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Description</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="category : ${categories}">
+        <td th:text="${category.id}"></td>
+        <td th:text="${category.name}"></td>
+        <td th:text="${category.description}"></td>
+    </tr>
+    </tbody>
+
+</table>
+
+</body>
+</html>

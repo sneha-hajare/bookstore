@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Inventory Management</title>
+</head>
+
+<body>
+
+<h1>📦 Inventory Management</h1>
+
+<p>
+    <a href="/admin/books">← Back to Admin Books</a>
+</p>
+
+<hr>
+
+<table border="1" cellpadding="10">
+
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Book</th>
+        <th>Author</th>
+        <th>Price</th>
+        <th>Stock</th>
+        <th>Status</th>
+    </tr>
+    </thead>
+
+    <tbody>
+
+    <tr th:each="book : ${books}">
+
+        <td th:text="${book.id}">1</td>
+
+        <td th:text="${book.title}">
+            Book Title
+        </td>
+
+        <td>
+            <span th:if="${book.author != null}"
+                  th:text="${book.author.name}">
+                Author
+            </span>
+        </td>
+
+        <td>
+            ₹<span th:text="${book.price}">
+                0
+            </span>
+        </td>
+
+        <td th:text="${book.stock}">
+            0
+        </td>
+
+        <td>
+
+            <span th:if="${book.stock == null}">
+                Not Set
+            </span>
+
+            <span th:if="${book.stock != null and book.stock == 0}">
+                ❌ Out of Stock
+            </span>
+
+            <span th:if="${book.stock != null and book.stock > 0 and book.stock <= 5}">
+                ⚠️ Low Stock
+            </span>
+
+            <span th:if="${book.stock != null and book.stock > 5}">
+                ✅ In Stock
+            </span>
+
+        </td>
+
+    </tr>
+
+    </tbody>
+
+</table>
+
+<hr>
+
+<p>
+    <a href="/admin/books">
+        📚 Manage Books
+    </a>
+</p>
+
+<p>
+    <a href="/admin/orders">
+        📝 Manage Orders
+    </a>
+</p>
+
+</body>
+</html>

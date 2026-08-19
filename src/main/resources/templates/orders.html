@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>My Orders - Bookstore</title>
+    <meta charset="UTF-8">
+</head>
+
+<body>
+
+<h1>📦 My Orders</h1>
+
+<a href="/">← Back to Home</a>
+
+<hr>
+
+<div th:if="${#lists.isEmpty(orders)}">
+
+    <p>You have not placed any orders yet.</p>
+
+    <a href="/books">Browse Books</a>
+
+</div>
+
+<table border="1"
+       cellpadding="10"
+       th:if="${!#lists.isEmpty(orders)}">
+
+    <thead>
+
+    <tr>
+        <th>Order ID</th>
+        <th>Date</th>
+        <th>Total Amount</th>
+        <th>Status</th>
+        <th>Shipping Address</th>
+    </tr>
+
+    </thead>
+
+    <tbody>
+
+    <tr th:each="order : ${orders}">
+
+        <td th:text="${order.id}">1</td>
+
+        <td th:text="${order.orderDate}">
+            Date
+        </td>
+
+        <td>
+            ₹<span th:text="${order.totalAmount}">
+                0
+            </span>
+        </td>
+
+        <td th:text="${order.status}">
+            PLACED
+        </td>
+
+        <td th:text="${order.shippingAddress}">
+            Address
+        </td>
+
+    </tr>
+
+    </tbody>
+
+</table>
+
+</body>
+</html>

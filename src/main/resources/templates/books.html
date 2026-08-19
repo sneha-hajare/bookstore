@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Books - Bookstore</title>
+</head>
+<body>
+
+<h1>📚 Book Catalog</h1>
+
+<p>
+    <a href="/">Home</a>
+</p>
+
+<hr>
+
+<h2>Search Books</h2>
+
+<form action="/books/search" method="get">
+
+    <label>Search by Title:</label>
+    <input type="text" name="title">
+
+    <button type="submit">Search</button>
+
+</form>
+
+<br>
+
+<form action="/books/search" method="get">
+
+    <label>Search by Author:</label>
+    <input type="text" name="author">
+
+    <button type="submit">Search</button>
+
+</form>
+
+<hr>
+<hr>
+
+<h3>Sort by Price</h3>
+
+<a href="/books/sort/low-to-high">
+    Price: Low to High
+</a>
+
+&nbsp;&nbsp;
+
+<a href="/books/sort/high-to-low">
+    Price: High to Low
+</a>
+
+<hr>
+
+<h2>Available Books</h2>
+
+<div th:if="${books.isEmpty()}">
+    <p>No books available.</p>
+</div>
+
+<div th:each="book : ${books}">
+
+    <h3 th:text="${book.title}">Book Title</h3>
+
+    <p>
+        <strong>ISBN:</strong>
+        <span th:text="${book.isbn}">ISBN</span>
+    </p>
+
+    <p>
+        <strong>Price:</strong>
+        ₹<span th:text="${book.price}">0</span>
+    </p>
+
+    <p>
+        <strong>Stock:</strong>
+        <span th:text="${book.stock}">0</span>
+    </p>
+
+    <p>
+        <strong>Author:</strong>
+        <span th:if="${book.author != null}"
+              th:text="${book.author.name}">
+            Author
+        </span>
+    </p>
+
+    <p>
+        <strong>Category:</strong>
+        <span th:if="${book.category != null}"
+              th:text="${book.category.name}">
+            Category
+        </span>
+    </p>
+
+    <a th:href="@{/books/{id}(id=${book.id})}">
+        View Details
+    </a>
+    <br><br>
+
+    <form th:action="@{/cart/add/{id}(id=${book.id})}"
+          method="post">
+
+        <button type="submit">
+            🛒 Add to Cart
+        </button>
+
+    </form>
+    <br>
+
+    <form th:action="@{/wishlist/add/{id}(id=${book.id})}"
+          method="post">
+
+        <button type="submit">
+            ❤️ Add to Wishlist
+        </button>
+
+    </form>
+
+    <br><br>
+
+    <a th:href="@{/books/delete/{id}(id=${book.id})}">
+        Delete
+    </a>
+
+    <a th:href="@{/books/edit/{id}(id=${book.id})}">
+        ✏️ Edit
+    </a>
+
+    &nbsp;&nbsp;
+
+    <a th:href="@{/books/delete/{id}(id=${book.id})}"
+       onclick="return confirm('Are you sure you want to delete this book?')">
+        🗑️ Delete
+    </a>
+
+    <hr>
+    <hr>
+
+    <h3>Pages</h3>
+
+    <div th:if="${totalPages != null}">
+
+        <a th:if="${currentPage > 0}"
+           th:href="@{/books/page(page=${currentPage - 1},size=5)}">
+            ← Previous
+        </a>
+
+        <span>
+        Page <span th:text="${currentPage + 1}">1</span>
+        of <span th:text="${totalPages}">1</span>
+    </span>
+
+        <a th:if="${currentPage + 1 < totalPages}"
+           th:href="@{/books/page(page=${currentPage + 1},size=5)}">
+            Next →
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

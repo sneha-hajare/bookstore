@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Book Details - Bookstore</title>
+</head>
+
+<body>
+
+<h1>📖 Book Details</h1>
+
+<p>
+    <a href="/books">← Back to Books</a>
+</p>
+
+<hr>
+
+<h2 th:text="${book.title}">Book Title</h2>
+
+<p>
+    <strong>ISBN:</strong>
+    <span th:text="${book.isbn}">ISBN</span>
+</p>
+
+<p>
+    <strong>Description:</strong>
+    <span th:text="${book.description}">
+        Description
+    </span>
+</p>
+
+<p>
+    <strong>Price:</strong>
+    ₹<span th:text="${book.price}">0</span>
+</p>
+
+<p>
+    <strong>Stock:</strong>
+    <span th:text="${book.stock}">0</span>
+</p>
+
+<p>
+    <strong>Publication Year:</strong>
+    <span th:text="${book.publicationYear}">
+        Year
+    </span>
+</p>
+
+<p>
+    <strong>Publisher:</strong>
+    <span th:text="${book.publisher}">
+        Publisher
+    </span>
+</p>
+
+<p>
+    <strong>Author:</strong>
+
+    <span th:if="${book.author != null}"
+          th:text="${book.author.name}">
+        Author
+    </span>
+</p>
+
+<p>
+    <strong>Category:</strong>
+
+    <span th:if="${book.category != null}"
+          th:text="${book.category.name}">
+        Category
+    </span>
+</p>
+
+<hr>
+
+<h2>🛒 Shopping</h2>
+
+<form th:action="@{/cart/add/{id}(id=${book.id})}"
+      method="post">
+
+    <button type="submit">
+        Add to Cart
+    </button>
+
+</form>
+
+<br>
+
+<form th:action="@{/wishlist/add/{id}(id=${book.id})}"
+      method="post">
+
+    <button type="submit">
+        ❤️ Add to Wishlist
+    </button>
+
+</form>
+
+<hr>
+
+<h2>⭐ Write a Review</h2>
+
+<form th:action="@{/reviews/add/{id}(id=${book.id})}"
+      method="post">
+
+    <label>Rating:</label>
+
+    <select name="rating" required>
+
+        <option value="">
+            Select Rating
+        </option>
+
+        <option value="1">
+            1 ⭐
+        </option>
+
+        <option value="2">
+            2 ⭐
+        </option>
+
+        <option value="3">
+            3 ⭐
+        </option>
+
+        <option value="4">
+            4 ⭐
+        </option>
+
+        <option value="5">
+            5 ⭐
+        </option>
+
+    </select>
+
+    <br><br>
+
+    <label>Comment:</label>
+
+    <br>
+
+    <textarea name="comment"
+              rows="4"
+              cols="40"
+              required></textarea>
+
+    <br><br>
+
+    <button type="submit">
+        Submit Review
+    </button>
+
+</form>
+
+<hr>
+
+<h2>💬 Customer Reviews</h2>
+
+<div th:if="${#lists.isEmpty(reviews)}">
+
+    <p>No reviews yet. Be the first to review this book!</p>
+
+</div>
+
+<div th:each="review : ${reviews}">
+
+    <hr>
+
+    <p>
+        <strong>Rating:</strong>
+
+        <span th:text="${review.rating}">
+            5
+        </span>
+        ⭐
+    </p>
+
+    <p>
+        <strong>Comment:</strong>
+
+        <span th:text="${review.comment}">
+            Great book!
+        </span>
+    </p>
+
+    <p th:if="${review.user != null}">
+        <strong>By:</strong>
+
+        <span th:text="${review.user.firstName}">
+            User
+        </span>
+    </p>
+
+    <p>
+        <small
+                th:text="${review.createdAt}">
+            Date
+        </small>
+    </p>
+
+</div>
+
+<hr>
+
+<p>
+    <a href="/books">
+        ← Back to Book Catalog
+    </a>
+</p>
+
+</body>
+</html>

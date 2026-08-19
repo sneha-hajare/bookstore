@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Shopping Cart - Bookstore</title>
+</head>
+
+<body>
+
+<h1>🛒 Shopping Cart</h1>
+
+<a href="/">← Home</a>
+&nbsp;&nbsp;
+<a href="/books">📚 Continue Shopping</a>
+
+<hr>
+
+<div th:if="${#lists.isEmpty(cartItems)}">
+
+    <h2>Your cart is empty.</h2>
+
+    <a href="/books">Browse Books</a>
+
+</div>
+
+<div th:if="${!#lists.isEmpty(cartItems)}">
+
+    <table border="1" cellpadding="10">
+
+        <thead>
+        <tr>
+            <th>Book</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Subtotal</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+
+        <tbody>
+
+        <tr th:each="item : ${cartItems}">
+
+            <td th:text="${item.book.title}">
+                Book
+            </td>
+
+            <td>
+                ₹<span th:text="${item.book.price}">0</span>
+            </td>
+
+            <td>
+
+                <form th:action="@{/cart/update/{id}(id=${item.id})}"
+                      method="post">
+
+                    <input type="number"
+                           name="quantity"
+                           min="1"
+                           th:value="${item.quantity}">
+
+                    <button type="submit">
+                        Update
+                    </button>
+
+                </form>
+
+            </td>
+
+            <td>
+                ₹<span
+                    th:text="${item.book.price * item.quantity}">
+                </span>
+            </td>
+
+            <td>
+
+                <a th:href="@{/cart/remove/{id}(id=${item.id})}">
+                    Remove
+                </a>
+
+            </td>
+
+        </tr>
+
+        </tbody>
+
+    </table>
+
+    <h2>
+        Total:
+        ₹<span th:text="${total}">0</span>
+    </h2>
+    <a href="/orders/checkout">
+        <button type="button">Proceed to Checkout</button>
+    </a>
+
+</div>
+
+</body>
+</html>
